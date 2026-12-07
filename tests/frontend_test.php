@@ -166,6 +166,51 @@ final class frontend_test extends advanced_testcase {
     }
 
     /**
+     * A disabled item stays in the list, since a student who holds it still counts it, and is marked
+     * as disabled, since the block no longer awards it.
+     */
+    public function test_get_javascript_init_params_marks_disabled_items(): void {
+        global $DB;
+
+        $item = fn(string $name): int => (int) $DB->insert_record('block_playerhud_items', (object) [
+            'blockinstanceid' => $this->instanceid, 'name' => $name, 'xp' => 0, 'enabled' => 1,
+            'timecreated' => time(), 'timemodified' => time(),
+        ]);
+        $shield = $item('Shield');
+        $sword = $item('Sword & Dagger');
+        $this->assertTrue(\block_playerhud\controller\items::toggle_item($sword, (int) $this->instanceid));
+
+        [$items] = $this->fe->call_get_javascript_init_params($this->course);
+
+        $this->assertSame([
+            ['id' => $shield, 'name' => 'Shield'],
+            ['id' => $sword, 'name' => get_string('itemdisabled', 'availability_playerhud', 'Sword &amp; Dagger')],
+        ], $items);
+    }
+
+    /**
+     * With a block older than get_enabled_names(), every item is listed as it is, without a mark.
+     */
+    public function test_get_javascript_init_params_without_enabled_names_marks_nothing(): void {
+        global $DB;
+
+        $itemid = (int) $DB->insert_record('block_playerhud_items', (object) [
+            'blockinstanceid' => $this->instanceid, 'name' => 'Sword', 'xp' => 0, 'enabled' => 1,
+            'timecreated' => time(), 'timemodified' => time(),
+        ]);
+        $this->assertTrue(\block_playerhud\controller\items::toggle_item($itemid, (int) $this->instanceid));
+
+        frontend::force_enabled_names_missing_for_tests();
+        try {
+            [$items] = $this->fe->call_get_javascript_init_params($this->course);
+        } finally {
+            frontend::force_enabled_names_missing_for_tests(false);
+        }
+
+        $this->assertSame([['id' => $itemid, 'name' => 'Sword']], $items);
+    }
+
+    /**
      * Test get_javascript_init_params returns empty arrays when no block exists.
      */
     public function test_get_javascript_init_params_no_block(): void {

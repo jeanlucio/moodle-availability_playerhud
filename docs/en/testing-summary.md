@@ -7,11 +7,13 @@ on every CI push against the full Moodle 4.5 → 5.2 matrix (PostgreSQL & MariaD
 
 | Test file | Cases |
 |-----------|------:|
-| `backup/restore_test.php` | 2 |
+| `availability_reads_test.php` | 4 |
+| `backup/restore_test.php` | 4 |
 | `condition_test.php` | 24 |
-| `frontend_test.php` | 5 |
+| `frontend_test.php` | 8 |
+| `local/availability_repair_test.php` | 3 |
 | `privacy/provider_test.php` | 1 |
-| **Total** | **32** |
+| **Total** | **44** |
 
 ```bash
 vendor/bin/phpunit --testsuite availability_playerhud
@@ -23,10 +25,11 @@ vendor/bin/phpunit --testsuite availability_playerhud
 
 | Feature file | Scenarios |
 |--------------|----------:|
-| `allow_add.feature` | 2 |
+| `allow_add.feature` | 3 |
 | `restriction_level.feature` | 2 |
 | `restriction_gamification.feature` | 2 |
-| **Total** | **6** |
+| `restriction_hidden.feature` | 1 |
+| **Total** | **8** |
 
 ```bash
 php admin/tool/behat/cli/init.php

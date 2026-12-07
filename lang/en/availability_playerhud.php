@@ -29,6 +29,7 @@ $string['empty'] = 'No items found';
 $string['error_block_missing'] = 'PlayerHUD block not found in this course.';
 $string['error_selectclass'] = 'You must select a character.';
 $string['error_selectitem'] = 'You must select an item.';
+$string['itemdisabled'] = '{$a} (disabled)';
 $string['label_class_select'] = 'Required Character:';
 $string['label_item_op'] = 'Comparison:';
 $string['label_item_qty'] = 'Quantity:';
