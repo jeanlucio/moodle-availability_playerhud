@@ -95,7 +95,8 @@ M.availability_playerhud.form.getNode = function(json) {
         equal: M.util.get_string('op_equal', 'availability_playerhud'),
         class_select: M.util.get_string('label_class_select', 'availability_playerhud'),
         item_select: M.util.get_string('label_item_select', 'availability_playerhud'),
-        op: M.util.get_string('label_item_op', 'availability_playerhud')
+        op: M.util.get_string('label_item_op', 'availability_playerhud'),
+        choose: M.util.get_string('choosedots', 'moodle')
     };
 
     var html = '<span class="ph-controls d-inline-flex flex-wrap align-items-center gap-2">';
@@ -120,6 +121,8 @@ M.availability_playerhud.form.getNode = function(json) {
 
     var i;
     if (this.items && this.items.length > 0) {
+        // As availability_grade does, nothing is chosen until the teacher picks an item.
+        html += '<option value="0">' + s.choose + '</option>';
         for (i = 0; i < this.items.length; i++) {
             // Already escaped by format_string() in frontend.php: escaping again would show '&amp;'.
             html += '<option value="' + this.items[i].id + '">' + this.items[i].name + '</option>';
@@ -149,6 +152,7 @@ M.availability_playerhud.form.getNode = function(json) {
     html += '<select name="classid" class="' + this.selectClass + ' d-inline-block ph-select-class ms-1">';
 
     if (this.classes && this.classes.length > 0) {
+        html += '<option value="0">' + s.choose + '</option>';
         for (i = 0; i < this.classes.length; i++) {
             // Already escaped by format_string() in frontend.php.
             html += '<option value="' + this.classes[i].id + '">' + this.classes[i].name + '</option>';
@@ -180,8 +184,9 @@ M.availability_playerhud.form.getNode = function(json) {
     if (json.subtype) {
         subtype.set('value', json.subtype);
         if (json.subtype === 'item') {
-            if (json.itemid) {
-                node.one('select[name=itemid]').set('value', json.itemid);
+            // An item that no longer exists is left on "Choose...", and fillErrors() refuses to save it.
+            if (json.itemid && node.one('select[name=itemid] > option[value="' + json.itemid + '"]')) {
+                node.one('select[name=itemid]').set('value', '' + json.itemid);
             }
             if (json.itemqty) {
                 node.one('input[name=itemqty]').set('value', json.itemqty);
@@ -190,8 +195,8 @@ M.availability_playerhud.form.getNode = function(json) {
                 node.one('select[name=itemop]').set('value', json.itemop);
             }
         } else if (json.subtype === 'class') {
-            if (json.classid) {
-                node.one('select[name=classid]').set('value', json.classid);
+            if (json.classid && node.one('select[name=classid] > option[value="' + json.classid + '"]')) {
+                node.one('select[name=classid]').set('value', '' + json.classid);
             }
         } else if (json.levelval) {
             node.one('input[name=levelval]').set('value', json.levelval);
