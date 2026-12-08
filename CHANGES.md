@@ -1,5 +1,16 @@
 # Changes
 
+## [v1.7.0] — 2026-12-08
+
+- New: a disabled item is marked as disabled in the item list of the restriction form. It stays in
+  the list, since students who hold it still count it. Needs block_playerhud v1.12.0 or later; with
+  an older block the list shows it unmarked.
+- Changed: the item and class lists start on "Choose...", as in the grade restriction, so nothing is
+  chosen until the teacher picks one. A restriction whose item or class no longer exists shows
+  "Choose..." and cannot be saved until another one is picked, instead of silently showing the
+  first one of the list.
+- Changed: new icon, an original drawing for the Player plugins.
+
 ## [v1.6.0] — 2026-10-15
 
 - Fix: saving a restriction again no longer drops its condition type. A course restore or a
