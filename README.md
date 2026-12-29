@@ -28,6 +28,8 @@ Level, owned Items, Character class, or gamification status.
 restriction type reference, the PlayerGames ecosystem, security details, and the full test suite
 breakdown.
 
+🎬 **[Video walkthrough (YouTube)](https://youtu.be/GQzy9Ewi-mM?t=146)** — PlayerHUD suite overview starting at the Access Restriction chapter ([also in Portuguese](https://youtu.be/QDVmGMYfBH0?t=161)).
+
 ### 📦 Requirements
 
 | Component | Version |
@@ -80,6 +82,8 @@ no PlayerHUD — Nível, Itens possuídos, Classe de personagem ou status de gam
 📚 **[Documentação completa](https://jeanlucio.github.io/moodle-availability_playerhud/pt.html)** —
 funcionalidades, referência dos tipos de restrição, o ecossistema PlayerGames, detalhes de
 segurança, e o detalhamento completo da suíte de testes.
+
+🎬 **[Vídeo demonstrativo (YouTube)](https://youtu.be/QDVmGMYfBH0?t=161)** — visão geral da suíte PlayerHUD a partir do capítulo de Restrição de Acesso ([também em inglês](https://youtu.be/GQzy9Ewi-mM?t=146)).
 
 ### 📦 Requisitos
 
