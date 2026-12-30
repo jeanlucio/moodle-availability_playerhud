@@ -1,4 +1,4 @@
-# 🔐 Security & Compliance
+# 🔐 Security & Privacy
 
 * **Instance isolation:** item/class name lookups in `get_description()` and the inventory count
   in `is_available()` are always scoped to the course's own PlayerHUD block instance

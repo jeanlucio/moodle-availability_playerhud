@@ -1,4 +1,4 @@
-# 🔐 Segurança e Conformidade
+# 🔐 Segurança e Privacidade
 
 * **Isolamento de instância:** as buscas de nome de item/classe em `get_description()` e a
   contagem de inventário em `is_available()` são sempre escopadas à instância do bloco PlayerHUD
